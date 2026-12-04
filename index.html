@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Miguel Duar — Negocios y Productos</title>
+    <!-- Tailwind CSS vía CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente moderna Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -17,14 +19,14 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        alabaster: '#F2EFE9',
-                        naturalLinen: '#DFD7C8',
-                        sandDollar: '#D8C8B8',
-                        sticksStones: '#9A8E85',
-                        dorianGray: '#9E9993',
-                        garretGray: '#5B534B',
-                        hotCocoa: '#785D51',
-                        rockweed: '#382E2C',
+                        alabaster: '#F2EFE9',     /* SW 7008 - Fondo pastel principal */
+                        naturalLinen: '#DFD7C8',  /* SW 9109 - Pastel secundario */
+                        sandDollar: '#D8C8B8',    /* SW 6099 - Pastel cálido para tarjetas/badges */
+                        sticksStones: '#9A8E85',  /* SW 7503 - Líneas de cuadrícula y bordes */
+                        dorianGray: '#9E9993',    /* SW 7017 - Detalles suaves */
+                        garretGray: '#5B534B',    /* SW 6075 - Texto secundario legible */
+                        hotCocoa: '#785D51',      /* SW 6047 - Acento tierra */
+                        rockweed: '#382E2C',      /* SW 2735 - Texto principal y contraste */
                     }
                 }
             }
@@ -37,6 +39,7 @@
             overflow-x: hidden;
         }
 
+        /* Cuadrícula animada en el fondo */
         .moving-grid {
             position: fixed;
             inset: 0;
@@ -55,6 +58,7 @@
             100% { background-position: 42px 42px; }
         }
 
+        /* Animación limpia y suave para el nombre "Miguel Duar" */
         .brand-hover {
             position: relative;
             display: inline-block;
@@ -82,6 +86,7 @@
             transform-origin: left center;
         }
 
+        /* Pulso suave al dar like con corazón */
         @keyframes heartPop {
             0% { transform: scale(1); }
             45% { transform: scale(1.28); }
@@ -91,6 +96,7 @@
             animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
+        /* Tarjetas estilo Bento minimalista en tonos pastel */
         .bento-card {
             background: rgba(255, 253, 250, 0.72);
             border: 1px solid rgba(154, 142, 133, 0.28);
@@ -108,12 +114,15 @@
 </head>
 <body class="antialiased selection:bg-sandDollar selection:text-rockweed relative">
 
+    <!-- Fondo de cuadrícula en movimiento -->
     <div class="moving-grid" aria-hidden="true"></div>
 
+    <!-- Toast de notificación (ej. enlace copiado) -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-rockweed text-alabaster text-xs font-medium shadow-lg border border-sticksStones/30">
         <span id="toast-message">Enlace copiado</span>
     </div>
 
+    <!-- Barra de Navegación Flotante tipo Píldora -->
     <header class="fixed top-5 inset-x-0 z-40 flex justify-center px-4">
         <nav class="flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full bg-alabaster/85 backdrop-blur-md border border-sticksStones/30 shadow-sm">
             <a href="#inicio" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-rockweed hover:bg-sandDollar/40 transition-colors">
@@ -132,6 +141,7 @@
         </nav>
     </header>
 
+    <!-- Contenido Principal -->
     <main class="max-w-3xl mx-auto px-6 pt-36 pb-24 space-y-24">
 
         <!-- SECCIÓN: INICIO -->
@@ -166,7 +176,9 @@
                 <p class="text-sm text-garretGray mt-1">Artículos sobre mentalidad, negocios y estrategias.</p>
             </div>
 
-            <div id="articles-list" class="space-y-4"></div>
+            <div id="articles-list" class="space-y-4">
+                <!-- Se renderiza automáticamente desde JavaScript -->
+            </div>
         </section>
 
         <!-- SECCIÓN: PROYECTOS -->
@@ -177,30 +189,37 @@
                     <p class="text-sm text-garretGray mt-1">Productos digitales y desarrollos activos.</p>
                 </div>
                 
-                <button type="button" id="creator-upload-btn" onclick="openModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-sandDollar/85 hover:bg-sandDollar text-rockweed text-xs font-semibold transition-all border border-sticksStones/40 cursor-pointer">
+                <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sandDollar/75 hover:bg-sandDollar text-rockweed text-xs font-semibold transition-all border border-sticksStones/35 cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
-                    Subir proyecto
+                    Subir
                 </button>
             </div>
 
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <!-- Contenedor de Proyectos -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Se rellena dinámicamente con JavaScript -->
+            </div>
 
-            <div id="empty-state" class="hidden bento-card rounded-3xl p-10 text-center border-dashed border-sticksStones/45">
+            <!-- Estado Vacío -->
+            <div id="empty-state" class="bento-card rounded-3xl p-10 text-center border-dashed border-sticksStones/45">
                 <div class="w-11 h-11 rounded-2xl bg-naturalLinen border border-sticksStones/30 flex items-center justify-center mx-auto mb-3.5 text-hotCocoa">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                     </svg>
                 </div>
                 <h3 class="text-sm font-semibold text-rockweed mb-1">Aún no hay proyectos publicados</h3>
-                <p class="text-xs text-garretGray max-w-sm mx-auto mb-3">
-                    Próximamente se publicarán aquí los proyectos y productos de Miguel Duar.
+                <p class="text-xs text-garretGray max-w-sm mx-auto mb-5">
+                    Este espacio está listo para mostrar tus próximos productos o casos de estudio.
                 </p>
+                <button onclick="openModal()" class="text-xs font-semibold text-hotCocoa hover:text-rockweed underline underline-offset-4 cursor-pointer">
+                    + Añadir el primer proyecto
+                </button>
             </div>
         </section>
 
-        <!-- SECCIÓN PRIVADA: ESTADÍSTICAS -->
+        <!-- SECCIÓN PRIVADA: ESTADÍSTICAS (Solo visible cuando activas el Modo Creador) -->
         <section id="estadisticas" class="scroll-mt-28 hidden">
             <div class="bento-card rounded-3xl p-6 sm:p-8 border-hotCocoa/40 bg-white/85">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -211,11 +230,12 @@
                         <h2 class="text-2xl font-bold tracking-tight text-rockweed">Estadísticas del Sitio</h2>
                         <p class="text-xs sm:text-sm text-garretGray mt-0.5">Métricas clave de rendimiento de la página, artículos y proyectos.</p>
                     </div>
-                    <button type="button" onclick="logoutCreator()" class="px-3.5 py-1.5 rounded-full bg-naturalLinen hover:bg-sandDollar text-rockweed text-xs font-semibold border border-sticksStones/35 cursor-pointer transition-colors">
+                    <button onclick="logoutCreator()" class="px-3.5 py-1.5 rounded-full bg-naturalLinen hover:bg-sandDollar text-rockweed text-xs font-semibold border border-sticksStones/35 cursor-pointer transition-colors">
                         Ocultar panel
                     </button>
                 </div>
 
+                <!-- KPIs principales -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
                     <div class="p-4 rounded-2xl bg-alabaster border border-sticksStones/25">
                         <p class="text-[11px] font-medium text-garretGray">Visitas totales</p>
@@ -235,6 +255,7 @@
                     </div>
                 </div>
 
+                <!-- Desglose por Artículo y por Proyecto -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="p-4 rounded-2xl bg-alabaster/90 border border-sticksStones/25">
                         <h3 class="text-sm font-bold text-rockweed mb-3">Rendimiento por Artículo</h3>
@@ -257,6 +278,8 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <!-- Tarjeta X / Twitter -->
                 <a href="https://x.com/MiguelDuarOG" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -279,6 +302,7 @@
                     </span>
                 </a>
 
+                <!-- Tarjeta Instagram -->
                 <a href="https://www.instagram.com/miguel_rivero888/" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -301,6 +325,7 @@
                     </span>
                 </a>
 
+                <!-- Tarjeta YouTube -->
                 <a href="https://www.youtube.com/@CAT_MoneyOG" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -322,65 +347,37 @@
                         @CAT_MoneyOG &rarr;
                     </span>
                 </a>
+
             </div>
         </section>
 
     </main>
 
+    <!-- Footer Minimalista + Acceso Privado a Estadísticas -->
     <footer class="max-w-3xl mx-auto px-6 py-10 border-t border-sticksStones/20 text-center sm:text-left">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-garretGray">
             <p>&copy; <span id="year"></span> Miguel Duar</p>
             <div class="flex items-center gap-4">
                 <span class="text-hotCocoa font-medium">Negocios y Productos</span>
-                <button type="button" onclick="openCreatorLogin()" class="text-hotCocoa hover:text-rockweed font-medium underline underline-offset-4 cursor-pointer transition-colors">
+                <button onclick="openCreatorLogin()" class="text-sticksStones hover:text-rockweed underline underline-offset-4 cursor-pointer transition-colors">
                     Estadísticas privadas
                 </button>
             </div>
         </div>
     </footer>
 
-    <!-- MODAL COMPARTIR -->
-    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/45 backdrop-blur-sm p-4">
-        <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-2">
-                <h3 class="text-base font-bold text-rockweed">Compartir artículo</h3>
-                <button type="button" onclick="closeShareModal()" class="text-garretGray hover:text-rockweed cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <p id="share-article-title" class="text-xs text-garretGray mb-5 line-clamp-2"></p>
-
-            <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold">
-                <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
-                    WhatsApp
-                </a>
-                <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
-                    X / Twitter
-                </a>
-                <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
-                    Facebook
-                </a>
-                <button type="button" onclick="copyForInstagram()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-rockweed text-alabaster hover:bg-hotCocoa transition-colors cursor-pointer">
-                    Instagram / Copiar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL ACCESO CREADOR -->
+    <!-- MODAL ACCESO PRIVADO CREADOR -->
     <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/45 backdrop-blur-sm p-4">
         <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-base font-bold text-rockweed">Acceso Privado</h3>
-                <button type="button" onclick="closeCreatorLogin()" class="text-garretGray hover:text-rockweed cursor-pointer">
+                <button onclick="closeCreatorLogin()" class="text-garretGray hover:text-rockweed cursor-pointer">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
-            <p class="text-xs text-garretGray mb-4">Ingresa tu clave de creador (por defecto: <strong class="text-rockweed">miguel2026</strong>) para ver estadísticas y subir o borrar proyectos.</p>
+            <p class="text-xs text-garretGray mb-4">Ingresa tu clave de creador para ver visitas, likes y estadísticas de tu página.</p>
             <form id="creator-login-form" class="space-y-3">
                 <input type="password" id="creator-pass-input" required placeholder="Clave de acceso" class="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-sticksStones/40 text-sm text-rockweed focus:outline-none focus:border-hotCocoa">
                 <p id="creator-error" class="text-xs text-red-600 hidden">Clave incorrecta.</p>
@@ -392,12 +389,12 @@
         </div>
     </div>
 
-    <!-- MODAL SUBIR PROYECTO -->
+    <!-- MODAL PARA SUBIR PROYECTO -->
     <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/40 backdrop-blur-sm p-4">
         <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max-w-md w-full p-6 shadow-2xl">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-lg font-bold text-rockweed">Nuevo Proyecto</h3>
-                <button type="button" onclick="closeModal()" class="text-garretGray hover:text-rockweed cursor-pointer">
+                <button onclick="closeModal()" class="text-garretGray hover:text-rockweed cursor-pointer">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -444,7 +441,7 @@
 
                 <div class="flex items-center gap-2">
                     <div id="reader-actions"></div>
-                    <button type="button" onclick="closeArticleModal()" class="p-1.5 rounded-full text-garretGray hover:text-rockweed hover:bg-sandDollar/40 transition-colors cursor-pointer" title="Cerrar artículo">
+                    <button onclick="closeArticleModal()" class="p-1.5 rounded-full text-garretGray hover:text-rockweed hover:bg-sandDollar/40 transition-colors cursor-pointer" title="Cerrar artículo">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -466,15 +463,18 @@
         </div>
     </div>
 
+    <!-- Lógica JavaScript -->
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        const CREATOR_PASSKEY = 'miguel2026';
-        const STATS_KEY = 'miguel_duar_stats_v2';
-        const PROJECTS_KEY = 'miguel_duar_projects_v2';
+        /* ==========================================
+           0. CONFIGURACIÓN DE MÉTRICAS Y CREADOR
+           ========================================== */
+        const CREATOR_PASSKEY = 'miguel2026'; // Cambia esta clave cuando quieras
+        const STATS_KEY = 'miguel_duar_stats_v1';
+        const PROJECTS_KEY = 'miguel_duar_projects_v1';
 
         const todayStr = new Date().toISOString().slice(0, 10);
-        let isCreatorUnlocked = false;
 
         let stats = JSON.parse(localStorage.getItem(STATS_KEY)) || {
             totalVisits: 0,
@@ -487,6 +487,7 @@
             likedProjectsByUser: []
         };
 
+        // Registrar visita de la página
         stats.totalVisits = (stats.totalVisits || 0) + 1;
         stats.visitsByDay[todayStr] = (stats.visitsByDay[todayStr] || 0) + 1;
         saveStats();
@@ -504,9 +505,10 @@
             window.toastTimer = setTimeout(() => {
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
-            }, 2600);
+            }, 2400);
         }
 
+        // Icono de corazón SVG (relleno o contorno)
         function heartIcon(filled) {
             if (filled) {
                 return `<svg class="w-4 h-4 fill-current text-red-600" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
@@ -518,6 +520,9 @@
             return `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>`;
         }
 
+        /* ==========================================
+           1. DATOS DE ARTÍCULOS, LIKES Y COMPARTIR
+           ========================================== */
         const articlesData = [
             {
                 id: 'ia-no-te-vuelve-flojo',
@@ -543,20 +548,9 @@
             }
         ];
 
-        const defaultProjects = [
-            {
-                id: 'proj-miguel-duar-web',
-                title: 'Miguel Duar — Negocios y Productos',
-                desc: 'Portafolio y espacio editorial donde comparto artículos sobre mentalidad, negocios y proyectos digitales.',
-                url: 'https://miguel-duar-web.notasdecreador.workers.dev'
-            }
-        ];
-
         const articlesList = document.getElementById('articles-list');
         const articleModal = document.getElementById('article-modal');
-        const shareModal = document.getElementById('share-modal');
         let activeArticleIndex = null;
-        let currentShareUrl = '';
 
         function toggleArticleLike(event, articleId) {
             event.stopPropagation();
@@ -580,48 +574,32 @@
             renderCreatorStats();
         }
 
-        function openShareModal(event, articleId, title) {
+        async function shareArticle(event, articleId, title) {
             event.stopPropagation();
             const shareUrl = `${window.location.origin}${window.location.pathname}#articulo-${articleId}`;
-            currentShareUrl = shareUrl;
 
-            const encodedUrl = encodeURIComponent(shareUrl);
-            const encodedText = encodeURIComponent(`${title} — por Miguel Duar`);
-
-            document.getElementById('share-article-title').textContent = title;
-            document.getElementById('share-whatsapp').href = `https://api.whatsapp.com/send?text=${encodedText}%20${encodedUrl}`;
-            document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
-            document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-
-            shareModal.classList.remove('hidden');
-            shareModal.classList.add('flex');
-        }
-
-        function closeShareModal() {
-            shareModal.classList.add('hidden');
-            shareModal.classList.remove('flex');
-        }
-
-        async function copyForInstagram() {
-            try {
-                await navigator.clipboard.writeText(currentShareUrl);
-                showToast('Enlace copiado para Instagram');
-            } catch (e) {
-                showToast(currentShareUrl);
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, url: shareUrl });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
             }
-            closeShareModal();
-        }
 
-        shareModal.addEventListener('click', (e) => {
-            if (e.target === shareModal) closeShareModal();
-        });
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showToast('Enlace del artículo copiado');
+            } catch (e) {
+                showToast(shareUrl);
+            }
+        }
 
         function renderArticles() {
             articlesList.innerHTML = '';
             articlesData.forEach((art, index) => {
                 const isLiked = (stats.likedArticlesByUser || []).includes(art.id);
                 const likesCount = stats.articleLikes[art.id] || 0;
-                const safeTitle = escapeHTML(art.title).replace(/'/g, "\\'");
 
                 const card = document.createElement('article');
                 card.id = `articulo-${art.id}`;
@@ -658,7 +636,7 @@
                                 <span>${likesCount}</span>
                             </button>
 
-                            <button type="button" onclick="openShareModal(event, '${art.id}', '${safeTitle}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/70 border border-sticksStones/30 text-garretGray hover:text-rockweed hover:bg-naturalLinen/70 transition-all cursor-pointer">
+                            <button type="button" onclick="shareArticle(event, '${art.id}', '${escapeHTML(art.title).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/70 border border-sticksStones/30 text-garretGray hover:text-rockweed hover:bg-naturalLinen/70 transition-all cursor-pointer">
                                 ${shareIcon()}
                                 <span>Compartir</span>
                             </button>
@@ -676,15 +654,13 @@
         function renderReaderActions(art) {
             const isLiked = (stats.likedArticlesByUser || []).includes(art.id);
             const likesCount = stats.articleLikes[art.id] || 0;
-            const safeTitle = escapeHTML(art.title).replace(/'/g, "\\'");
-
             document.getElementById('reader-actions').innerHTML = `
                 <div class="flex items-center gap-1.5">
                     <button type="button" onclick="toggleArticleLike(event, '${art.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer transition-all ${isLiked ? 'bg-red-50 border-red-300 text-red-700 heart-pop' : 'bg-white/75 border-sticksStones/30 text-garretGray hover:text-rockweed'}">
                         ${heartIcon(isLiked)}
                         <span>${likesCount}</span>
                     </button>
-                    <button type="button" onclick="openShareModal(event, '${art.id}', '${safeTitle}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/75 border border-sticksStones/30 text-garretGray hover:text-rockweed cursor-pointer transition-all" title="Compartir">
+                    <button type="button" onclick="shareArticle(event, '${art.id}', '${escapeHTML(art.title).replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/75 border border-sticksStones/30 text-garretGray hover:text-rockweed cursor-pointer transition-all" title="Compartir">
                         ${shareIcon()}
                     </button>
                 </div>
@@ -695,6 +671,7 @@
             activeArticleIndex = index;
             const art = articlesData[index];
 
+            // Contabilizar apertura/lectura del artículo
             stats.articleViews[art.id] = (stats.articleViews[art.id] || 0) + 1;
             saveStats();
             renderCreatorStats();
@@ -736,29 +713,15 @@
             if (e.target === articleModal) closeArticleModal();
         });
 
-        let projects = JSON.parse(localStorage.getItem(PROJECTS_KEY));
-        if (!Array.isArray(projects) || projects.length === 0) {
-            projects = [...defaultProjects];
-            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
-        }
+        /* ==========================================
+           2. GESTIÓN DE PROYECTOS Y LIKES
+           ========================================== */
+        let projects = JSON.parse(localStorage.getItem(PROJECTS_KEY)) || [];
 
         const projectsGrid = document.getElementById('projects-grid');
         const emptyState = document.getElementById('empty-state');
         const modal = document.getElementById('project-modal');
         const form = document.getElementById('project-form');
-
-        function syncProjectCreatorControls() {
-            const uploadBtn = document.getElementById('creator-upload-btn');
-
-            if (isCreatorUnlocked) {
-                uploadBtn.classList.remove('hidden');
-                uploadBtn.classList.add('inline-flex');
-            } else {
-                uploadBtn.classList.add('hidden');
-                uploadBtn.classList.remove('inline-flex');
-            }
-            renderProjects();
-        }
 
         function registerProjectClick(projectId) {
             stats.projectViews[projectId] = (stats.projectViews[projectId] || 0) + 1;
@@ -799,21 +762,17 @@
                     const isLiked = (stats.likedProjectsByUser || []).includes(projId);
                     const likesCount = stats.projectLikes[projId] || 0;
 
-                    const deleteBtnHTML = isCreatorUnlocked
-                        ? `<button type="button" onclick="deleteProject(${index})" title="Eliminar proyecto" class="text-garretGray/60 hover:text-red-600 transition-colors cursor-pointer">
-                               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                               </svg>
-                           </button>`
-                        : '';
-
                     const card = document.createElement('div');
                     card.className = 'bento-card rounded-3xl p-6 flex flex-col justify-between';
                     card.innerHTML = `
                         <div>
                             <div class="flex items-start justify-between gap-2 mb-2.5">
                                 <h3 class="text-base font-bold text-rockweed">${escapeHTML(proj.title)}</h3>
-                                ${deleteBtnHTML}
+                                <button onclick="deleteProject(${index})" title="Eliminar proyecto" class="text-garretGray/60 hover:text-red-600 transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
                             </div>
                             <p class="text-xs sm:text-sm text-garretGray leading-relaxed mb-4">${escapeHTML(proj.desc)}</p>
                         </div>
@@ -831,10 +790,6 @@
         }
 
         function openModal() {
-            if (!isCreatorUnlocked) {
-                openCreatorLogin();
-                return;
-            }
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -847,7 +802,6 @@
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            if (!isCreatorUnlocked) return;
             const title = document.getElementById('proj-title').value.trim();
             const desc = document.getElementById('proj-desc').value.trim();
             const url = document.getElementById('proj-url').value.trim();
@@ -863,15 +817,18 @@
         });
 
         function deleteProject(index) {
-            if (!isCreatorUnlocked) return;
             projects.splice(index, 1);
             localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
             renderProjects();
             renderCreatorStats();
         }
 
+        /* ==========================================
+           3. PANEL PRIVADO DE ESTADÍSTICAS
+           ========================================== */
         const creatorModal = document.getElementById('creator-modal');
         const statsSection = document.getElementById('estadisticas');
+        let isCreatorUnlocked = false;
 
         function openCreatorLogin() {
             if (isCreatorUnlocked) {
@@ -879,4 +836,88 @@
                 statsSection.scrollIntoView({ behavior: 'smooth' });
                 return;
             }
-            document.getElement
+            document.getElementById('creator-error').classList.add('hidden');
+            document.getElementById('creator-pass-input').value = '';
+            creatorModal.classList.remove('hidden');
+            creatorModal.classList.add('flex');
+        }
+
+        function closeCreatorLogin() {
+            creatorModal.classList.add('hidden');
+            creatorModal.classList.remove('flex');
+        }
+
+        function logoutCreator() {
+            isCreatorUnlocked = false;
+            statsSection.classList.add('hidden');
+        }
+
+        document.getElementById('creator-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('creator-pass-input').value;
+            if (pass === CREATOR_PASSKEY) {
+                isCreatorUnlocked = true;
+                closeCreatorLogin();
+                renderCreatorStats();
+                statsSection.classList.remove('hidden');
+                statsSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('creator-error').classList.remove('hidden');
+            }
+        });
+
+        function renderCreatorStats() {
+            const totalArticleLikes = articlesData.reduce((acc, a) => acc + (stats.articleLikes[a.id] || 0), 0);
+            const totalProjectLikes = projects.reduce((acc, p, idx) => {
+                const pid = p.id || `proj-${idx}`;
+                return acc + (stats.projectLikes[pid] || 0);
+            }, 0);
+
+            document.getElementById('stat-total-visits').textContent = stats.totalVisits || 0;
+            document.getElementById('stat-today-visits').textContent = stats.visitsByDay[todayStr] || 0;
+            document.getElementById('stat-article-likes').textContent = totalArticleLikes;
+            document.getElementById('stat-project-likes').textContent = totalProjectLikes;
+
+            const artBreakdown = document.getElementById('stats-articles-breakdown');
+            artBreakdown.innerHTML = articlesData.map(a => {
+                const views = stats.articleViews[a.id] || 0;
+                const likes = stats.articleLikes[a.id] || 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 py-2 border-b border-sticksStones/15 last:border-none">
+                        <span class="font-medium text-rockweed truncate">${escapeHTML(a.title)}</span>
+                        <span class="shrink-0 text-garretGray">👁 ${views} · ♥ ${likes}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const projBreakdown = document.getElementById('stats-projects-breakdown');
+            if (projects.length === 0) {
+                projBreakdown.innerHTML = `<p class="text-garretGray">Aún no hay proyectos registrados.</p>`;
+            } else {
+                projBreakdown.innerHTML = projects.map((p, idx) => {
+                    const pid = p.id || `proj-${idx}`;
+                    const views = stats.projectViews[pid] || 0;
+                    const likes = stats.projectLikes[pid] || 0;
+                    return `
+                        <div class="flex items-center justify-between gap-2 py-2 border-b border-sticksStones/15 last:border-none">
+                            <span class="font-medium text-rockweed truncate">${escapeHTML(p.title)}</span>
+                            <span class="shrink-0 text-garretGray">🔗 ${views} · ♥ ${likes}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Inicializar vistas
+        renderArticles();
+        renderProjects();
+        renderCreatorStats();
+    </script>
+</body>
+</html>
