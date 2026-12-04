@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Miguel Duar — Negocios y Productos</title>
-    <!-- Tailwind CSS vía CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente moderna Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,14 +17,14 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        alabaster: '#F2EFE9',     /* SW 7008 - Fondo pastel principal */
-                        naturalLinen: '#DFD7C8',  /* SW 9109 - Pastel secundario */
-                        sandDollar: '#D8C8B8',    /* SW 6099 - Pastel cálido para tarjetas/badges */
-                        sticksStones: '#9A8E85',  /* SW 7503 - Líneas de cuadrícula y bordes */
-                        dorianGray: '#9E9993',    /* SW 7017 - Detalles suaves */
-                        garretGray: '#5B534B',    /* SW 6075 - Texto secundario legible */
-                        hotCocoa: '#785D51',      /* SW 6047 - Acento tierra */
-                        rockweed: '#382E2C',      /* SW 2735 - Texto principal y contraste */
+                        alabaster: '#F2EFE9',
+                        naturalLinen: '#DFD7C8',
+                        sandDollar: '#D8C8B8',
+                        sticksStones: '#9A8E85',
+                        dorianGray: '#9E9993',
+                        garretGray: '#5B534B',
+                        hotCocoa: '#785D51',
+                        rockweed: '#382E2C',
                     }
                 }
             }
@@ -39,7 +37,6 @@
             overflow-x: hidden;
         }
 
-        /* Cuadrícula animada en el fondo */
         .moving-grid {
             position: fixed;
             inset: 0;
@@ -58,7 +55,6 @@
             100% { background-position: 42px 42px; }
         }
 
-        /* Animación limpia y suave para el nombre "Miguel Duar" */
         .brand-hover {
             position: relative;
             display: inline-block;
@@ -86,7 +82,6 @@
             transform-origin: left center;
         }
 
-        /* Pulso suave al dar like con corazón */
         @keyframes heartPop {
             0% { transform: scale(1); }
             45% { transform: scale(1.28); }
@@ -96,7 +91,6 @@
             animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Tarjetas estilo Bento minimalista en tonos pastel */
         .bento-card {
             background: rgba(255, 253, 250, 0.72);
             border: 1px solid rgba(154, 142, 133, 0.28);
@@ -114,15 +108,12 @@
 </head>
 <body class="antialiased selection:bg-sandDollar selection:text-rockweed relative">
 
-    <!-- Fondo de cuadrícula en movimiento -->
     <div class="moving-grid" aria-hidden="true"></div>
 
-    <!-- Toast de notificación -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-rockweed text-alabaster text-xs font-medium shadow-lg border border-sticksStones/30">
         <span id="toast-message">Enlace copiado</span>
     </div>
 
-    <!-- Barra de Navegación Flotante tipo Píldora -->
     <header class="fixed top-5 inset-x-0 z-40 flex justify-center px-4">
         <nav class="flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full bg-alabaster/85 backdrop-blur-md border border-sticksStones/30 shadow-sm">
             <a href="#inicio" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-rockweed hover:bg-sandDollar/40 transition-colors">
@@ -141,7 +132,6 @@
         </nav>
     </header>
 
-    <!-- Contenido Principal -->
     <main class="max-w-3xl mx-auto px-6 pt-36 pb-24 space-y-24">
 
         <!-- SECCIÓN: INICIO -->
@@ -176,12 +166,10 @@
                 <p class="text-sm text-garretGray mt-1">Artículos sobre mentalidad, negocios y estrategias.</p>
             </div>
 
-            <div id="articles-list" class="space-y-4">
-                <!-- Se renderiza automáticamente desde JavaScript -->
-            </div>
+            <div id="articles-list" class="space-y-4"></div>
         </section>
 
-        <!-- SECCIÓN: PROYECTOS (Solo tú puedes subir o borrar proyectos) -->
+        <!-- SECCIÓN: PROYECTOS -->
         <section id="proyectos" class="scroll-mt-28">
             <div class="flex items-center justify-between gap-4 mb-6">
                 <div>
@@ -189,7 +177,6 @@
                     <p class="text-sm text-garretGray mt-1">Productos digitales y desarrollos activos.</p>
                 </div>
                 
-                <!-- Visible únicamente cuando activas el Modo Creador -->
                 <button id="creator-upload-btn" onclick="openModal()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-sandDollar/85 hover:bg-sandDollar text-rockweed text-xs font-semibold transition-all border border-sticksStones/40 cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -198,12 +185,8 @@
                 </button>
             </div>
 
-            <!-- Contenedor de Proyectos -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Se rellena dinámicamente con JavaScript -->
-            </div>
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-            <!-- Estado Vacío -->
             <div id="empty-state" class="bento-card rounded-3xl p-10 text-center border-dashed border-sticksStones/45">
                 <div class="w-11 h-11 rounded-2xl bg-naturalLinen border border-sticksStones/30 flex items-center justify-center mx-auto mb-3.5 text-hotCocoa">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -220,7 +203,7 @@
             </div>
         </section>
 
-        <!-- SECCIÓN PRIVADA: ESTADÍSTICAS (Solo visible cuando activas el Modo Creador) -->
+        <!-- SECCIÓN PRIVADA: ESTADÍSTICAS -->
         <section id="estadisticas" class="scroll-mt-28 hidden">
             <div class="bento-card rounded-3xl p-6 sm:p-8 border-hotCocoa/40 bg-white/85">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -236,7 +219,6 @@
                     </button>
                 </div>
 
-                <!-- KPIs principales -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
                     <div class="p-4 rounded-2xl bg-alabaster border border-sticksStones/25">
                         <p class="text-[11px] font-medium text-garretGray">Visitas totales</p>
@@ -256,7 +238,6 @@
                     </div>
                 </div>
 
-                <!-- Desglose por Artículo y por Proyecto -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="p-4 rounded-2xl bg-alabaster/90 border border-sticksStones/25">
                         <h3 class="text-sm font-bold text-rockweed mb-3">Rendimiento por Artículo</h3>
@@ -279,8 +260,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                
-                <!-- Tarjeta X / Twitter -->
                 <a href="https://x.com/MiguelDuarOG" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -303,7 +282,6 @@
                     </span>
                 </a>
 
-                <!-- Tarjeta Instagram -->
                 <a href="https://www.instagram.com/miguel_rivero888/" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -326,7 +304,6 @@
                     </span>
                 </a>
 
-                <!-- Tarjeta YouTube -->
                 <a href="https://www.youtube.com/@CAT_MoneyOG" target="_blank" rel="noopener noreferrer" class="bento-card rounded-3xl p-6 flex flex-col justify-between group">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -348,13 +325,76 @@
                         @CAT_MoneyOG &rarr;
                     </span>
                 </a>
-
             </div>
         </section>
 
     </main>
 
-    <!-- Footer Minimalista + Acceso Privado a Estadísticas -->
     <footer class="max-w-3xl mx-auto px-6 py-10 border-t border-sticksStones/20 text-center sm:text-left">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-garretGray">
-            <p>&copy; <span id
+            <p>&copy; <span id="year"></span> Miguel Duar</p>
+            <div class="flex items-center gap-4">
+                <span class="text-hotCocoa font-medium">Negocios y Productos</span>
+                <button onclick="openCreatorLogin()" class="text-sticksStones hover:text-rockweed underline underline-offset-4 cursor-pointer transition-colors">
+                    Estadísticas privadas
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL COMPARTIR -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/45 backdrop-blur-sm p-4">
+        <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base font-bold text-rockweed">Compartir artículo</h3>
+                <button onclick="closeShareModal()" class="text-garretGray hover:text-rockweed cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p id="share-article-title" class="text-xs text-garretGray mb-5 line-clamp-2"></p>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold">
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
+                    WhatsApp
+                </a>
+                <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
+                    X / Twitter
+                </a>
+                <a id="share-facebook" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/85 border border-sticksStones/35 text-rockweed hover:bg-sandDollar/60 transition-colors">
+                    Facebook
+                </a>
+                <button type="button" onclick="copyForInstagram()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-rockweed text-alabaster hover:bg-hotCocoa transition-colors cursor-pointer">
+                    Instagram / Copiar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ACCESO CREADOR -->
+    <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/45 backdrop-blur-sm p-4">
+        <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-rockweed">Acceso Privado</h3>
+                <button onclick="closeCreatorLogin()" class="text-garretGray hover:text-rockweed cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-xs text-garretGray mb-4">Ingresa tu clave de creador para ver estadísticas y subir o borrar proyectos.</p>
+            <form id="creator-login-form" class="space-y-3">
+                <input type="password" id="creator-pass-input" required placeholder="Clave de acceso" class="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-sticksStones/40 text-sm text-rockweed focus:outline-none focus:border-hotCocoa">
+                <p id="creator-error" class="text-xs text-red-600 hidden">Clave incorrecta.</p>
+                <div class="pt-1 flex justify-end gap-2">
+                    <button type="button" onclick="closeCreatorLogin()" class="px-4 py-2 rounded-full text-xs text-garretGray hover:text-rockweed cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-rockweed text-alabaster text-xs font-medium hover:bg-hotCocoa cursor-pointer">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SUBIR PROYECTO -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rockweed/40 backdrop-blur-sm p-4">
+        <div class="bg-alabaster border border-sticksStones/40 rounded-3xl max
